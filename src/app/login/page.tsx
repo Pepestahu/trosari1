@@ -1,0 +1,125 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, LogIn } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setErrorMsg(null);
+    setLoading(true);
+
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+
+    if (error) {
+      setErrorMsg(
+        error.message === "Invalid login credentials"
+          ? "Email atau kata sandi tidak sesuai."
+          : error.message
+      );
+      setLoading(false);
+      return;
+    }
+
+    router.push("/admin");
+    router.refresh();
+  }
+
+  return (
+    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 flex flex-col items-center justify-center">
+      <div className="w-full max-w-md bg-surface-card text-on-surface border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col gap-6">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
+            Masuk Pengelola
+          </h1>
+          <p className="font-body text-body-md text-on-surface-muted">
+            Masuk dengan akun pengelola Padukuhan Trosari 1 untuk mengelola data wisata, UMKM, lokasi penting, dan artikel.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="login-email"
+              className="font-body text-label-lg text-on-surface"
+            >
+              Email
+            </label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin@trosari1.id"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={loading}
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="login-password"
+              className="font-body text-label-lg text-on-surface"
+            >
+              Kata Sandi
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Masukkan kata sandi"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={loading}
+            />
+          </div>
+
+          {errorMsg ? (
+            <p
+              role="alert"
+              className="p-3 rounded bg-primary-container text-on-primary-container border border-error/30 font-body text-body-sm"
+            >
+              {errorMsg}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded px-5 py-3 min-h-[44px] bg-primary text-on-primary hover:bg-on-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 ease-out font-body text-label-lg"
+          >
+            <LogIn className="w-4 h-4" aria-hidden="true" />
+            <span>{loading ? "Memproses..." : "Masuk ke Panel Admin"}</span>
+          </button>
+        </form>
+
+        <div className="pt-4 border-t border-outline-variant">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-primary font-body text-label-lg hover:underline whitespace-nowrap"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Beranda</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

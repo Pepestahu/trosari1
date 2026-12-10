@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel — Padukuhan Trosari 1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#64181a',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDEB',
+        'on-primary-container': '#410005',
+        'secondary': '#C88A2E',
+        'on-secondary': '#2A1800',
+        'secondary-container': '#FFEEDD',
+        'on-secondary-container': '#2A1800',
+        'tertiary': '#2E5A44',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D8F0E2',
+        'on-tertiary-container': '#002113',
+        'surface': '#FAF8F5',
+        'on-surface': '#221919',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#221919',
+        'surface-subtle': '#F2ECE4',
+        'on-surface-subtle': '#382E2D',
+        'on-surface-muted': '#504443',
+        'outline': '#685B5A',
+        'outline-variant': '#E4DDD4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alice"', 'sans-serif'],
+        'headline': ['"Alice"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cottage</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-primary leading-tight">Padukuhan Trosari 1</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">Profil Wilayah &amp; Potensi Warga</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1">
+          <a href="../beranda/Beranda.html" class="px-3.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change font-body text-label-lg">Beranda</a>
+          <a href="../destinasi-wisata/DestinasiWisata.html" class="px-3.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change font-body text-label-lg">Destinasi Wisata</a>
+          <a href="../umkm-lokal/UmkmLokal.html" class="px-3.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change font-body text-label-lg">UMKM Lokal</a>
+          <a href="../lokasi-penting/LokasiPenting.html" class="px-3.5 py-2 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change font-body text-label-lg">Lokasi Penting</a>
+          <a href="../artikel/Artikel.html" class="px-3.5 py-2 rounded bg-primary-container text-primary font-body text-label-lg">Artikel</a>
+        </nav>
+
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-subtle text-on-surface border border-outline-variant hover:bg-primary-container hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-10">
+
+      <!-- Page Header + Filter -->
+      <div class="flex flex-col gap-6 border-b border-outline-variant pb-8">
+        <div class="flex flex-col gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">article</span>
+              <span>Berita &amp; Cerita Warga</span>
+            </span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-primary">Artikel Padukuhan Trosari 1</h1>
+          <p class="font-body text-body-lg text-on-surface-subtle max-w-prose">
+            Liputan kegiatan warga, perkembangan UMKM lokal, dan catatan pelestarian budaya di Padukuhan Trosari 1. Klik kartu berita untuk membaca artikel lengkap.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori artikel">
+          <button type="button" data-cat="semua" class="cat-btn px-4 py-1.5 rounded-full bg-primary text-on-primary font-body text-label-lg">Semua</button>
+          <button type="button" data-cat="Kegiatan Warga" class="cat-btn px-4 py-1.5 rounded-full bg-surface-card text-on-surface-subtle border border-outline-variant hover:bg-surface-subtle font-body text-label-lg">Kegiatan Warga</button>
+          <button type="button" data-cat="UMKM &amp; Ekonomi" class="cat-btn px-4 py-1.5 rounded-full bg-surface-card text-on-surface-subtle border border-outline-variant hover:bg-surface-subtle font-body text-label-lg">UMKM &amp; Ekonomi</button>
+          <button type="button" data-cat="Wisata &amp; Budaya" class="cat-btn px-4 py-1.5 rounded-full bg-surface-card text-on-surface-subtle border border-outline-variant hover:bg-surface-subtle font-body text-label-lg">Wisata &amp; Budaya</button>
+        </div>
+      </div>
+
+      <!-- Daftar Artikel -->
+      <section aria-label="Daftar artikel berita" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <!-- Artikel 1 -->
+        <article role="button" tabindex="0" data-article-id="gotong-royong" data-category="Kegiatan Warga" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="article-card h-full bg-surface-card text-on-surface-card border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-state-change hover:border-primary">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0MaoOtN6C9xn-MG0HtwDS14RGlZiEIxIENBpK6iD1toRrSTzi7o1Y4G1RAQgG91RSi5qP5saOewPrz-81Wg8JqTl2ooKh--Nig53m89oeoXsig--zXZNtk3mqVgauuPzugByHfbGJLZil0do2XXG8aPTGOTlhLnlTu63wJH4YoZlQTl9fVYGPA6cawcrqB6hkwzKHKGmGe_iNdfl-zaFaGO1Tl3Oe3Dp6apsmltTg7xHZhrq6UJUjOWQz_G9tiPc" alt="Kerja bakti warga Trosari 1" class="w-full h-48 object-cover">
+            <div class="p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">Kegiatan Warga</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">8 Des 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface-card">
+                Kerja Bakti Penataan Jalur Hijau Menuju Area Beringin Besar
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">
+                Warga lintas RT bergotong royong menanam tanaman peneduh dan merapikan akses pejalan kaki di sekitar Sultan Ground.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between text-primary">
+            <span class="font-body text-label-lg">Baca Artikel</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </div>
+        </article>
+
+        <!-- Artikel 2 -->
+        <article role="button" tabindex="0" data-article-id="cahana-craft" data-category="UMKM &amp; Ekonomi" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="article-card h-full bg-surface-card text-on-surface-card border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-state-change hover:border-primary">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbMkD32PKVpeEInRYZTOG0JKJHVktJmWAYHKr71X0DubzrSV5rRTrlEzRrxUsLlS1y61jLD2y-3Cr82Ap03Y07zaHOAwcu9g2MeGLArox_RjmuAeKyaAoSNsdkwZpPqJs-R3mV5DKGBePa1W4ebuSJExlbZ35dnpFc-pJo_znaO9-kHu5ojb7K6yux0yMbYdaYSSsivgRQCzGwqs6CN9mqE9E1b4aNIGEB5A-9VrYnMb1hB9M11l7DHNAU7yyQzKZaSM8" alt="Pelatihan motif baru anyaman pandan Cahana Craft" class="w-full h-48 object-cover">
+            <div class="p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">UMKM &amp; Ekonomi</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">2 Des 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface-card">
+                Cahana Craft Kembangkan Motif Anyaman Pandan Ramah Lingkungan
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">
+                Sebanyak dua puluh perajin perempuan Trosari 1 mengikuti lokakarya pewarnaan alami menggunakan kulit kayu dan daun.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between text-primary">
+            <span class="font-body text-label-lg">Baca Artikel</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </div>
+        </article>
+
+        <!-- Artikel 3 -->
+        <article role="button" tabindex="0" data-article-id="embung-tirta" data-category="Wisata &amp; Budaya" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="article-card h-full bg-surface-card text-on-surface-card border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-state-change hover:border-primary">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ4N6xq6XPXRGzKz5q9oHxMxrsPV8r5QzP_vFsDz6UeSF-XABCCoJXxQru551c2tyapbUtK11HaswSI87B2dagfLD6P9oC7i6mn7f5Y8SAUBoxpZ6n2OkELFcY_wjc3p0SgdW8gJXPFE5pA6oLjBLsVD7ASXnYZnD2yu77mHI43a7tJph7Zqn8zMvGWiAdoPCXlzwVxJoL2v_pflEtBqx4q47UmHdlvivG3B05JKJWWMlJ01YXYIsq" alt="Gazebo bambu baru di Embung Tirta Trosari" class="w-full h-48 object-cover">
+            <div class="p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-body text-label-md">Wisata &amp; Budaya</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">24 Nov 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface-card">
+                Penambahan Gazebo Bambu di Kawasan Embung Tirta Trosari
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-subtle">
+                Pengunjung kini dapat menikmati udara pagi sambil bersantai di tiga gazebo bambu baru hasil swadaya kelompok sadar wisata.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between text-primary">
+            <span class="font-body text-label-lg">Baca Artikel</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-headline text-headline-md">Padukuhan Trosari 1</span>
+          <p class="font-body text-body-sm text-primary-container">Portal resmi informasi wisata, UMKM lokal, lokasi penting, dan berita warga.</p>
+        </div>
+        <nav aria-label="Navigasi footer" class="flex flex-wrap items-center gap-4 text-body-sm">
+          <a href="../beranda/Beranda.html" class="hover:underline">Beranda</a>
+          <a href="../destinasi-wisata/DestinasiWisata.html" class="hover:underline">Destinasi Wisata</a>
+          <a href="../umkm-lokal/UmkmLokal.html" class="hover:underline">UMKM Lokal</a>
+          <a href="../lokasi-penting/LokasiPenting.html" class="hover:underline">Lokasi Penting</a>
+          <a href="../artikel/Artikel.html" class="hover:underline">Artikel</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal Tampilan Baca Artikel yang Nyaman -->
+  <dialog id="article-reader-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="reader-title" class="bg-surface-card text-on-surface-card border border-outline-variant rounded-lg p-0 max-w-3xl w-full shadow-lg backdrop:bg-on-surface/50">
+    <header class="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="reader-category" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">Kategori</span>
+        <span id="reader-date" class="font-body text-body-sm text-on-surface-muted tabular-nums">Tanggal</span>
+      </div>
+      <button id="close-reader-modal" type="button" aria-label="Tutup baca artikel" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle text-on-surface hover:bg-primary-container hover:text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <article class="p-6 sm:p-8 flex flex-col gap-6 max-h-[768px] overflow-y-auto" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      <h2 id="reader-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">Judul Artikel</h2>
+      <img id="reader-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB0MaoOtN6C9xn-MG0HtwDS14RGlZiEIxIENBpK6iD1toRrSTzi7o1Y4G1RAQgG91RSi5qP5saOewPrz-81Wg8JqTl2ooKh--Nig53m89oeoXsig--zXZNtk3mqVgauuPzugByHfbGJLZil0do2XXG8aPTGOTlhLnlTu63wJH4YoZlQTl9fVYGPA6cawcrqB6hkwzKHKGmGe_iNdfl-zaFaGO1Tl3Oe3Dp6apsmltTg7xHZhrq6UJUjOWQz_G9tiPc" alt class="w-full h-64 sm:h-80 object-cover rounded-md border border-outline-variant">
+      <div id="reader-body" class="font-body text-body-lg text-on-surface-subtle leading-relaxed flex flex-col gap-4 max-w-prose">
+        <!-- Isi artikel -->
+      </div>
+    </article>
+
+    <footer class="flex items-center justify-end gap-3 p-6 border-t border-outline-variant bg-surface">
+      <button id="close-reader-footer" type="button" class="inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 bg-primary text-on-primary hover:bg-on-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Kembali ke Daftar Artikel</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-drawer-title" class="bg-surface-card text-on-surface-card border-l border-outline-variant p-0 m-0 ml-auto h-full max-w-xs w-full backdrop:bg-on-surface/50">
+    <header class="flex items-center justify-between p-5 border-b border-outline-variant">
+      <h2 id="mobile-drawer-title" data-design-text-token="title-lg" class="font-body text-title-lg text-primary">Padukuhan Trosari 1</h2>
+      <button id="close-drawer-btn" type="button" aria-label="Tutup menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle text-on-surface hover:bg-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-4 flex flex-col gap-2">
+      <a href="../beranda/Beranda.html" class="px-4 py-2.5 rounded text-body-md text-on-surface hover:bg-surface-subtle">Beranda</a>
+      <a href="../destinasi-wisata/DestinasiWisata.html" class="px-4 py-2.5 rounded text-body-md text-on-surface hover:bg-surface-subtle">Destinasi Wisata</a>
+      <a href="../umkm-lokal/UmkmLokal.html" class="px-4 py-2.5 rounded text-body-md text-on-surface hover:bg-surface-subtle">UMKM Lokal</a>
+      <a href="../lokasi-penting/LokasiPenting.html" class="px-4 py-2.5 rounded text-body-md text-on-surface hover:bg-surface-subtle">Lokasi Penting</a>
+      <a href="../artikel/Artikel.html" class="px-4 py-2.5 rounded text-body-md font-bold text-primary bg-primary-container">Artikel</a>
+    </nav>
+  </dialog>
+
+  <script data-stitch-original-script="eb18a3ec90e21e66===../../images/artikel_gotong_royong.jpg|||fbb4ef4046434289===../../images/artikel_pelatihan_anyaman.jpg|||a189eede79db2c34===../../images/wisata_embung.jpg">
+    const articlesData = {
+      'gotong-royong': {
+        category: 'Kegiatan Warga',
+        date: '8 Desember 2026',
+        title: 'Kerja Bakti Penataan Jalur Hijau Menuju Area Beringin Besar',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrB0MaoOtN6C9xn-MG0HtwDS14RGlZiEIxIENBpK6iD1toRrSTzi7o1Y4G1RAQgG91RSi5qP5saOewPrz-81Wg8JqTl2ooKh--Nig53m89oeoXsig--zXZNtk3mqVgauuPzugByHfbGJLZil0do2XXG8aPTGOTlhLnlTu63wJH4YoZlQTl9fVYGPA6cawcrqB6hkwzKHKGmGe_iNdfl-zaFaGO1Tl3Oe3Dp6apsmltTg7xHZhrq6UJUjOWQz_G9tiPc',
+        paragraphs: [
+          'Sejak pukul enam pagi, puluhan warga Padukuhan Trosari 1 dari seluruh RT berkumpul di pelataran Balai Padukuhan dengan membawa peralatan berkebun. Kegiatan kerja bakti kali ini difokuskan pada penataan jalur hijau yang menghubungkan jalan utama dengan kawasan Pohon Beringin Besar di tanah Sultan Ground.',
+          'Selain membersihkan saluran air dan memangkas rumput liar, warga juga menanam puluhan bibit tanaman berbunga serta pohon peneduh di sepanjang tepi jalan. Langkah ini dilakukan untuk menjaga keasrian lingkungan sekaligus memberi kenyamanan bagi tamu maupun wisatawan yang berjalan kaki.',
+          'Kepala Dukuh Trosari 1 menyampaikan apresiasi atas kekompakan warga yang tetap menjaga tradisi gotong royong sebagai kekuatan utama dalam merawat fasilitas bersama.'
+        ]
+      },
+      'cahana-craft': {
+        category: 'UMKM & Ekonomi',
+        date: '2 Desember 2026',
+        title: 'Cahana Craft Kembangkan Motif Anyaman Pandan Ramah Lingkungan',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbMkD32PKVpeEInRYZTOG0JKJHVktJmWAYHKr71X0DubzrSV5rRTrlEzRrxUsLlS1y61jLD2y-3Cr82Ap03Y07zaHOAwcu9g2MeGLArox_RjmuAeKyaAoSNsdkwZpPqJs-R3mV5DKGBePa1W4ebuSJExlbZ35dnpFc-pJo_znaO9-kHu5ojb7K6yux0yMbYdaYSSsivgRQCzGwqs6CN9mqE9E1b4aNIGEB5A-9VrYnMb1hB9M11l7DHNAU7yyQzKZaSM8',
+        paragraphs: [
+          'Kelompok perajin Cahana Craft kembali menghadirkan inovasi produk dengan melatih dua puluh perajin perempuan Trosari 1 dalam teknik pewarnaan serat pandan menggunakan bahan-bahan alami seperti kulit kayu mahoni, daun ketapang, dan kunyit.',
+          'Penggunaan pewarna alami menghasilkan palet warna hangat yang selaras dengan karakter kerajinan tangan tradisional sekaligus aman bagi lingkungan. Produk tas tote dan keranjang anyam hasil pelatihan ini mulai dipasarkan melalui katalog daring dan pameran kerajinan daerah.',
+          'Melalui pendampingan berkelanjutan, Cahana Craft berharap keterampilan menganyam dapat terus diwariskan kepada generasi muda di Padukuhan Trosari 1.'
+        ]
+      },
+      'embung-tirta': {
+        category: 'Wisata & Budaya',
+        date: '24 November 2026',
+        title: 'Penambahan Gazebo Bambu di Kawasan Embung Tirta Trosari',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZ4N6xq6XPXRGzKz5q9oHxMxrsPV8r5QzP_vFsDz6UeSF-XABCCoJXxQru551c2tyapbUtK11HaswSI87B2dagfLD6P9oC7i6mn7f5Y8SAUBoxpZ6n2OkELFcY_wjc3p0SgdW8gJXPFE5pA6oLjBLsVD7ASXnYZnD2yu77mHI43a7tJph7Zqn8zMvGWiAdoPCXlzwVxJoL2v_pflEtBqx4q47UmHdlvivG3B05JKJWWMlJ01YXYIsq',
+        paragraphs: [
+          'Kelompok Sadar Wisata Padukuhan Trosari 1 merampungkan pembangunan tiga unit gazebo bambu di sisi barat Embung Tirta Trosari. Material bambu petung yang digunakan berasal dari kebun warga sekitar dan dikerjakan bersama tukang lokal.',
+          'Kehadiran gazebo ini melengkapi fasilitas jalur santai yang sebelumnya sudah tersedia, sehingga keluarga dan pesepeda yang singgah dapat beristirahat sambil menikmati panorama air embung dan perbukitan.',
+          'Ke depan, pengelola berencana menambah papan informasi keanekaragaman hayati serta sudut jajanan tradisional setiap akhir pekan.'
+        ]
+      }
+    };
+
+    const readerModal = document.getElementById('article-reader-modal');
+    const drawer = document.getElementById('mobile-drawer');
+
+    document.querySelectorAll('.article-card').forEach((card) => {
+      const openReader = () => {
+        const art = articlesData[card.dataset.articleId];
+        if (!art) return;
+        document.getElementById('reader-category').textContent = art.category;
+        document.getElementById('reader-date').textContent = art.date;
+        document.getElementById('reader-title').textContent = art.title;
+        const imgEl = document.getElementById('reader-img');
+        imgEl.src = art.img;
+        imgEl.alt = art.title;
+        document.getElementById('reader-body').innerHTML = art.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        readerModal.showModal();
+      };
+      card.addEventListener('click', openReader);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReader(); } });
+    });
+
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'cat-btn px-4 py-1.5 rounded-full bg-primary text-on-primary font-body text-label-lg'
+            : 'cat-btn px-4 py-1.5 rounded-full bg-surface-card text-on-surface-subtle border border-outline-variant hover:bg-surface-subtle font-body text-label-lg';
+        });
+        document.querySelectorAll('.article-card').forEach((card) => {
+          card.style.display = (selected === 'semua' || card.dataset.category === selected) ? '' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('close-reader-modal').addEventListener('click', () => readerModal.close());
+    document.getElementById('close-reader-footer').addEventListener('click', () => readerModal.close());
+    readerModal.addEventListener('click', (e) => { if (e.target === readerModal) readerModal.close(); });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => drawer.showModal());
+    document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.close());
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
+  </script>
+
+
+</body></html>
