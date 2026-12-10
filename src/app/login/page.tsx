@@ -2,12 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, LogIn } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -16,26 +14,52 @@ export default function LoginPage() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrorMsg(null);
-    setLoading(true);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-
-    if (error) {
+    if (
+      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    ) {
       setErrorMsg(
-        error.message === "Invalid login credentials"
-          ? "Email atau kata sandi tidak sesuai."
-          : error.message
+        "Konfigurasi Supabase belum aktif. Pastikan NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY sudah diisi di Vercel lalu Redeploy."
       );
-      setLoading(false);
       return;
     }
 
-    router.push("/admin");
-    router.refresh();
+    setLoading(true);
+
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) {
+        if (error.message === "Invalid login credentials") {
+          setErrorMsg("Email atau kata sandi tidak sesuai.");
+        } else if (error.message.toLowerCase().includes("email not confirmed")) {
+          setErrorMsg(
+            "Email belum dikonfirmasi. Aktifkan 'Auto Confirm User' di Supabase Authentication → Users."
+          );
+        } else {
+          setErrorMsg(error.message);
+        }
+        setLoading(false);
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get("next");
+      const target = next && next.startsWith("/") ? next : "/admin";
+      window.location.assign(target);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Terjadi kesalahan saat menghubungi layanan autentikasi."
+      );
+      setLoading(false);
+    }
   }
 
   return (
