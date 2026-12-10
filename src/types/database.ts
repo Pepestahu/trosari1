@@ -2,8 +2,7 @@ export interface WisataRow {
   id: string;
   nama: string;
   kategori: string;
-  jam_kunjungan: string;
-  ringkasan: string;
+  jam_buka: string;
   deskripsi: string;
   fasilitas: string;
   foto_url: string;
@@ -19,37 +18,36 @@ export interface UmkmKatalogItem {
 
 export interface UmkmRow {
   id: string;
-  nama: string;
+  nama_usaha: string;
+  pemilik: string;
   kategori: string;
-  ringkasan: string;
   deskripsi: string;
-  foto_url: string;
-  whatsapp_url: string;
-  is_unggulan: boolean;
+  no_wa: string;
+  foto_utama_url: string;
+  unggulan: boolean;
   katalog: UmkmKatalogItem[];
   created_at?: string;
 }
 
 export interface LokasiPentingRow {
   id: string;
-  nama: string;
+  nama_tempat: string;
   kategori: string;
-  ringkasan: string;
-  deskripsi: string;
   alamat: string;
-  foto_url: string;
+  deskripsi: string;
   maps_url: string;
-  is_unggulan: boolean;
+  foto_url: string;
+  unggulan: boolean;
   created_at?: string;
 }
 
 export interface ArtikelRow {
   id: string;
   judul: string;
+  slug: string;
   kategori: string;
-  tanggal: string;
   ringkasan: string;
-  isi: string;
-  foto_url: string;
+  konten: string;
+  thumbnail_url: string;
   created_at?: string;
 }

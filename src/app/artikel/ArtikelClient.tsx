@@ -47,7 +47,7 @@ const BULAN_PANJANG = [
   "Desember",
 ] as const;
 
-function formatDate(isoDate: string, short: boolean): string {
+function formatDate(isoDate?: string, short = false): string {
   if (!isoDate) return "";
   const parsed = new Date(isoDate);
   if (Number.isNaN(parsed.getTime())) return isoDate;
@@ -134,9 +134,9 @@ export function ArtikelClient({ items, error }: ArtikelClientProps) {
               onClick={() => setSelected(article)}
               className="text-left h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer transition-colors duration-150 ease-out hover:border-primary"
             >
-              {article.foto_url ? (
+              {article.thumbnail_url ? (
                 <img
-                  src={article.foto_url}
+                  src={article.thumbnail_url}
                   alt={article.judul}
                   fetchPriority={idx === 0 ? "high" : undefined}
                   loading={idx === 0 ? undefined : "lazy"}
@@ -151,12 +151,14 @@ export function ArtikelClient({ items, error }: ArtikelClientProps) {
                   >
                     {article.kategori}
                   </span>
-                  <time
-                    dateTime={article.tanggal}
-                    className="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap"
-                  >
-                    {formatDate(article.tanggal, true)}
-                  </time>
+                  {article.created_at ? (
+                    <time
+                      dateTime={article.created_at}
+                      className="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap"
+                    >
+                      {formatDate(article.created_at, true)}
+                    </time>
+                  ) : null}
                 </div>
                 <h2 className="font-body text-title-lg text-on-surface">
                   {article.judul}
@@ -183,7 +185,9 @@ export function ArtikelClient({ items, error }: ArtikelClientProps) {
         title={selected?.judul ?? ""}
         badge={
           selected
-            ? `${selected.kategori} (${formatDate(selected.tanggal, false)})`
+            ? selected.created_at
+              ? `${selected.kategori} (${formatDate(selected.created_at, false)})`
+              : selected.kategori
             : undefined
         }
         badgeClassName={selected ? getCategoryClass(selected.kategori) : undefined}
@@ -202,15 +206,15 @@ export function ArtikelClient({ items, error }: ArtikelClientProps) {
       >
         {selected ? (
           <>
-            {selected.foto_url ? (
+            {selected.thumbnail_url ? (
               <img
-                src={selected.foto_url}
+                src={selected.thumbnail_url}
                 alt={selected.judul}
                 className="w-full h-64 sm:h-80 object-cover rounded-md border border-outline-variant"
               />
             ) : null}
             <div className="font-body text-body-lg text-on-surface-subtle leading-relaxed flex flex-col gap-4 max-w-prose">
-              {selected.isi
+              {selected.konten
                 .split(/\n\s*\n/)
                 .filter((p) => p.trim().length > 0)
                 .map((paragraph, i) => (

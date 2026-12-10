@@ -16,7 +16,9 @@ export interface QueryResult<T> {
 function normalizeKatalog(raw: unknown): UmkmKatalogItem[] {
   if (!Array.isArray(raw)) return [];
   return raw
-    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
+    .filter((item): item is Record<string, unknown> =>
+      Boolean(item && typeof item === "object")
+    )
     .map((item) => ({
       nama: String(item.nama ?? item.name ?? ""),
       harga: String(item.harga ?? item.price ?? ""),
@@ -58,7 +60,7 @@ export async function getUmkmList(): Promise<QueryResult<UmkmRow>> {
     const { data, error } = await supabase
       .from("umkm")
       .select("*")
-      .order("is_unggulan", { ascending: false })
+      .order("unggulan", { ascending: false })
       .order("created_at", { ascending: true });
 
     if (error) {
@@ -67,7 +69,7 @@ export async function getUmkmList(): Promise<QueryResult<UmkmRow>> {
 
     const normalized: UmkmRow[] = (data ?? []).map((row) => ({
       ...(row as UmkmRow),
-      is_unggulan: Boolean(row.is_unggulan),
+      unggulan: Boolean(row.unggulan),
       katalog: normalizeKatalog(row.katalog),
     }));
 
@@ -80,7 +82,9 @@ export async function getUmkmList(): Promise<QueryResult<UmkmRow>> {
   }
 }
 
-export async function getLokasiPentingList(): Promise<QueryResult<LokasiPentingRow>> {
+export async function getLokasiPentingList(): Promise<
+  QueryResult<LokasiPentingRow>
+> {
   if (!isSupabaseConfigured()) {
     return { data: [], error: "Konfigurasi Supabase belum tersedia." };
   }
@@ -89,7 +93,7 @@ export async function getLokasiPentingList(): Promise<QueryResult<LokasiPentingR
     const { data, error } = await supabase
       .from("lokasi_penting")
       .select("*")
-      .order("is_unggulan", { ascending: false })
+      .order("unggulan", { ascending: false })
       .order("created_at", { ascending: true });
 
     if (error) {
@@ -98,7 +102,7 @@ export async function getLokasiPentingList(): Promise<QueryResult<LokasiPentingR
 
     const normalized: LokasiPentingRow[] = (data ?? []).map((row) => ({
       ...(row as LokasiPentingRow),
-      is_unggulan: Boolean(row.is_unggulan),
+      unggulan: Boolean(row.unggulan),
     }));
 
     return { data: normalized, error: null };
@@ -113,7 +117,9 @@ export async function getLokasiPentingList(): Promise<QueryResult<LokasiPentingR
   }
 }
 
-export async function getArtikelList(limit?: number): Promise<QueryResult<ArtikelRow>> {
+export async function getArtikelList(
+  limit?: number
+): Promise<QueryResult<ArtikelRow>> {
   if (!isSupabaseConfigured()) {
     return { data: [], error: "Konfigurasi Supabase belum tersedia." };
   }
@@ -122,7 +128,6 @@ export async function getArtikelList(limit?: number): Promise<QueryResult<Artike
     let query = supabase
       .from("artikel")
       .select("*")
-      .order("tanggal", { ascending: false })
       .order("created_at", { ascending: false });
 
     if (typeof limit === "number") {
@@ -174,7 +179,10 @@ const BULAN_PANJANG = [
   "Desember",
 ] as const;
 
-export function formatTanggalIndonesia(isoDate: string, short = false): string {
+export function formatTanggalIndonesia(
+  isoDate?: string,
+  short = false
+): string {
   if (!isoDate) return "";
   const parsed = new Date(isoDate);
   if (Number.isNaN(parsed.getTime())) return isoDate;
@@ -183,4 +191,13 @@ export function formatTanggalIndonesia(isoDate: string, short = false): string {
   const year = parsed.getUTCFullYear();
   const monthName = short ? BULAN_PENDEK[monthIdx] : BULAN_PANJANG[monthIdx];
   return `${day} ${monthName} ${year}`;
+}
+
+export function buildWhatsappUrl(noWa: string, namaUsaha: string): string {
+  const digits = noWa.replace(/\D/g, "");
+  if (!digits) return "";
+  const text = encodeURIComponent(
+    `Halo ${namaUsaha} Trosari 1, saya ingin bertanya tentang produk Anda.`
+  );
+  return `https://wa.me/${digits}?text=${text}`;
 }

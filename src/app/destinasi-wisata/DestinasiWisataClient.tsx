@@ -17,7 +17,10 @@ function getBadgeClass(kategori: string): string {
   return "bg-tertiary-container text-on-tertiary-container";
 }
 
-export function DestinasiWisataClient({ items, error }: DestinasiWisataClientProps) {
+export function DestinasiWisataClient({
+  items,
+  error,
+}: DestinasiWisataClientProps) {
   const [selected, setSelected] = useState<WisataRow | null>(null);
 
   return (
@@ -69,14 +72,14 @@ export function DestinasiWisataClient({ items, error }: DestinasiWisataClientPro
                     {item.kategori}
                   </span>
                   <span className="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">
-                    {item.jam_kunjungan}
+                    {item.jam_buka}
                   </span>
                 </div>
                 <h2 className="font-body text-title-lg text-on-surface">
                   {item.nama}
                 </h2>
-                <p className="font-body text-body-md text-on-surface-subtle">
-                  {item.ringkasan}
+                <p className="font-body text-body-md text-on-surface-subtle line-clamp-3">
+                  {item.deskripsi}
                 </p>
               </div>
               <div className="w-full px-6 py-4 border-t border-outline-variant flex items-center justify-between text-primary">
@@ -135,18 +138,24 @@ export function DestinasiWisataClient({ items, error }: DestinasiWisataClientPro
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-md bg-surface border border-outline-variant">
               <div className="flex items-center gap-2.5">
-                <Clock className="w-5 h-5 text-tertiary shrink-0" aria-hidden="true" />
+                <Clock
+                  className="w-5 h-5 text-tertiary shrink-0"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-body text-label-md text-on-surface-muted">
                     Jam Kunjungan
                   </p>
                   <p className="font-body text-body-sm font-bold text-on-surface tabular-nums">
-                    {selected.jam_kunjungan}
+                    {selected.jam_buka}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
-                <ParkingSquare className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+                <ParkingSquare
+                  className="w-5 h-5 text-primary shrink-0"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-body text-label-md text-on-surface-muted">
                     Fasilitas

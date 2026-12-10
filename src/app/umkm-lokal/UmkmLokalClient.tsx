@@ -21,18 +21,31 @@ function getBadgeClass(kategori: string): string {
   return "bg-secondary-container text-on-secondary-container";
 }
 
+function toWhatsappHref(noWa: string, namaUsaha: string): string {
+  const digits = noWa.replace(/\D/g, "");
+  if (!digits) return "";
+  const text = encodeURIComponent(
+    `Halo ${namaUsaha} Trosari 1, saya ingin bertanya tentang produk Anda.`
+  );
+  return `https://wa.me/${digits}?text=${text}`;
+}
+
 export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
   const [selected, setSelected] = useState<UmkmRow | null>(null);
 
   const featured =
-    items.find((item) => item.is_unggulan) ??
-    items.find((item) => item.nama.toLowerCase().includes("cahana")) ??
+    items.find((item) => item.unggulan) ??
+    items.find((item) => item.nama_usaha.toLowerCase().includes("cahana")) ??
     items[0] ??
     null;
 
   const others = featured
     ? items.filter((item) => item.id !== featured.id)
     : [];
+
+  const whatsappHref = selected
+    ? toWhatsappHref(selected.no_wa, selected.nama_usaha)
+    : "";
 
   return (
     <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-12">
@@ -56,17 +69,17 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
       ) : (
         <>
           {featured ? (
-            <section aria-label={`Sorotan UMKM Unggulan ${featured.nama}`}>
+            <section aria-label={`Sorotan UMKM Unggulan ${featured.nama_usaha}`}>
               <button
                 type="button"
                 onClick={() => setSelected(featured)}
                 className="w-full text-left bg-surface-card text-on-surface border border-secondary/60 rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer transition-colors duration-150 ease-out hover:border-primary"
               >
-                {featured.foto_url ? (
+                {featured.foto_utama_url ? (
                   <div className="lg:col-span-5 min-w-0">
                     <img
-                      src={featured.foto_url}
-                      alt={featured.nama}
+                      src={featured.foto_utama_url}
+                      alt={featured.nama_usaha}
                       fetchPriority="high"
                       decoding="async"
                       className="w-full h-64 lg:h-full object-cover"
@@ -74,26 +87,34 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
                   </div>
                 ) : null}
                 <div
-                  className={`${featured.foto_url ? "lg:col-span-7" : "lg:col-span-12"} p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0`}
+                  className={`${featured.foto_utama_url ? "lg:col-span-7" : "lg:col-span-12"} p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0`}
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-body text-label-md whitespace-nowrap">
-                        <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <Award
+                          className="w-4 h-4 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>Sorotan Utama: {featured.kategori}</span>
                       </span>
                     </div>
                     <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
-                      {featured.nama}
+                      {featured.nama_usaha}
                     </h2>
                     <p className="font-body text-body-lg text-on-surface-subtle text-pretty">
-                      {featured.ringkasan}
+                      {featured.deskripsi}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-variant">
                     <div className="flex items-center gap-2 text-on-surface-muted font-body text-body-sm tabular-nums">
-                      <Package className="w-4 h-4 text-secondary" aria-hidden="true" />
-                      <span>{featured.katalog.length} Produk Katalog Tersedia</span>
+                      <Package
+                        className="w-4 h-4 text-secondary"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {featured.katalog.length} Produk Katalog Tersedia
+                      </span>
                     </div>
                     <span className="inline-flex items-center gap-2 rounded px-5 py-2.5 bg-primary text-on-primary font-body text-label-lg whitespace-nowrap">
                       <span>Lihat Katalog &amp; Detail</span>
@@ -124,10 +145,10 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
                     onClick={() => setSelected(item)}
                     className="text-left h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer transition-colors duration-150 ease-out hover:border-primary"
                   >
-                    {item.foto_url ? (
+                    {item.foto_utama_url ? (
                       <img
-                        src={item.foto_url}
-                        alt={item.nama}
+                        src={item.foto_utama_url}
+                        alt={item.nama_usaha}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-52 object-cover"
@@ -140,10 +161,10 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
                         {item.kategori}
                       </span>
                       <h3 className="font-body text-title-lg text-on-surface">
-                        {item.nama}
+                        {item.nama_usaha}
                       </h3>
-                      <p className="font-body text-body-md text-on-surface-subtle">
-                        {item.ringkasan}
+                      <p className="font-body text-body-md text-on-surface-subtle line-clamp-3">
+                        {item.deskripsi}
                       </p>
                     </div>
                     <div className="w-full px-6 py-4 border-t border-outline-variant flex items-center justify-between text-primary">
@@ -164,7 +185,7 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
         open={selected !== null}
         onClose={() => setSelected(null)}
         titleId="umkm-modal-title"
-        title={selected?.nama ?? ""}
+        title={selected?.nama_usaha ?? ""}
         badge={selected?.kategori}
         badgeClassName={selected ? getBadgeClass(selected.kategori) : undefined}
         maxWidthClass="max-w-3xl"
@@ -178,9 +199,9 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
             >
               Tutup
             </button>
-            {selected?.whatsapp_url ? (
+            {whatsappHref ? (
               <a
-                href={selected.whatsapp_url}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 min-h-[44px] bg-tertiary text-on-tertiary hover:bg-on-tertiary-container transition-colors duration-150 ease-out font-body text-label-lg whitespace-nowrap"
@@ -194,6 +215,11 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
       >
         {selected ? (
           <>
+            {selected.pemilik ? (
+              <p className="font-body text-body-sm text-on-surface-muted">
+                Pengelola: {selected.pemilik}
+              </p>
+            ) : null}
             <p className="font-body text-body-md text-on-surface-subtle leading-relaxed">
               {selected.deskripsi}
             </p>

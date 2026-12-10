@@ -33,8 +33,7 @@ const TEXTAREA_CLASS =
 const EMPTY_WISATA: Omit<WisataRow, "id" | "created_at"> = {
   nama: "",
   kategori: "Wisata Air",
-  jam_kunjungan: "06.00 – 18.00 WIB",
-  ringkasan: "",
+  jam_buka: "06.00 – 18.00 WIB",
   deskripsi: "",
   fasilitas: "",
   foto_url: "",
@@ -42,35 +41,43 @@ const EMPTY_WISATA: Omit<WisataRow, "id" | "created_at"> = {
 };
 
 const EMPTY_UMKM: Omit<UmkmRow, "id" | "created_at"> = {
-  nama: "",
+  nama_usaha: "",
+  pemilik: "",
   kategori: "Kerajinan Anyaman",
-  ringkasan: "",
   deskripsi: "",
-  foto_url: "",
-  whatsapp_url: "",
-  is_unggulan: false,
+  no_wa: "",
+  foto_utama_url: "",
+  unggulan: false,
   katalog: [],
 };
 
 const EMPTY_LOKASI: Omit<LokasiPentingRow, "id" | "created_at"> = {
-  nama: "",
+  nama_tempat: "",
   kategori: "Pelayanan Warga",
-  ringkasan: "",
-  deskripsi: "",
   alamat: "",
-  foto_url: "",
+  deskripsi: "",
   maps_url: "",
-  is_unggulan: false,
+  foto_url: "",
+  unggulan: false,
 };
 
 const EMPTY_ARTIKEL: Omit<ArtikelRow, "id" | "created_at"> = {
   judul: "",
+  slug: "",
   kategori: "Kegiatan Warga",
-  tanggal: new Date().toISOString().slice(0, 10),
   ringkasan: "",
-  isi: "",
-  foto_url: "",
+  konten: "",
+  thumbnail_url: "",
 };
+
+function toSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
 
 export function AdminClient({
   userEmail,
@@ -104,8 +111,7 @@ export function AdminClient({
   async function handleLogout() {
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push("/login");
-    router.refresh();
+    window.location.assign("/login");
   }
 
   function openCreateModal() {
@@ -124,8 +130,7 @@ export function AdminClient({
     setWisataForm({
       nama: row.nama,
       kategori: row.kategori,
-      jam_kunjungan: row.jam_kunjungan,
-      ringkasan: row.ringkasan,
+      jam_buka: row.jam_buka,
       deskripsi: row.deskripsi,
       fasilitas: row.fasilitas,
       foto_url: row.foto_url,
@@ -138,13 +143,13 @@ export function AdminClient({
     setEditingId(row.id);
     setFeedback(null);
     setUmkmForm({
-      nama: row.nama,
+      nama_usaha: row.nama_usaha,
+      pemilik: row.pemilik,
       kategori: row.kategori,
-      ringkasan: row.ringkasan,
       deskripsi: row.deskripsi,
-      foto_url: row.foto_url,
-      whatsapp_url: row.whatsapp_url,
-      is_unggulan: row.is_unggulan,
+      no_wa: row.no_wa,
+      foto_utama_url: row.foto_utama_url,
+      unggulan: row.unggulan,
       katalog: row.katalog ?? [],
     });
     setModalOpen(true);
@@ -154,14 +159,13 @@ export function AdminClient({
     setEditingId(row.id);
     setFeedback(null);
     setLokasiForm({
-      nama: row.nama,
+      nama_tempat: row.nama_tempat,
       kategori: row.kategori,
-      ringkasan: row.ringkasan,
-      deskripsi: row.deskripsi,
       alamat: row.alamat,
-      foto_url: row.foto_url,
+      deskripsi: row.deskripsi,
       maps_url: row.maps_url,
-      is_unggulan: row.is_unggulan,
+      foto_url: row.foto_url,
+      unggulan: row.unggulan,
     });
     setModalOpen(true);
   }
@@ -171,11 +175,11 @@ export function AdminClient({
     setFeedback(null);
     setArtikelForm({
       judul: row.judul,
+      slug: row.slug,
       kategori: row.kategori,
-      tanggal: row.tanggal,
       ringkasan: row.ringkasan,
-      isi: row.isi,
-      foto_url: row.foto_url,
+      konten: row.konten,
+      thumbnail_url: row.thumbnail_url,
     });
     setModalOpen(true);
   }
@@ -259,14 +263,20 @@ export function AdminClient({
           : [...prev, saved]
       );
     } else {
+      const payload = {
+        ...artikelForm,
+        slug:
+          artikelForm.slug.trim() ||
+          `${toSlug(artikelForm.judul)}-${Date.now().toString(36)}`,
+      };
       const res = editingId
         ? await supabase
             .from("artikel")
-            .update(artikelForm)
+            .update(payload)
             .eq("id", editingId)
             .select()
             .single()
-        : await supabase.from("artikel").insert(artikelForm).select().single();
+        : await supabase.from("artikel").insert(payload).select().single();
 
       if (res.error) {
         setFeedback({ type: "error", message: res.error.message });
@@ -318,10 +328,7 @@ export function AdminClient({
     }));
   }
 
-  function updateKatalogRow(
-    index: number,
-    patch: Partial<UmkmKatalogItem>
-  ) {
+  function updateKatalogRow(index: number, patch: Partial<UmkmKatalogItem>) {
     setUmkmForm((prev) => ({
       ...prev,
       katalog: prev.katalog.map((item, i) =>
@@ -461,7 +468,7 @@ export function AdminClient({
                         {row.nama}
                       </h2>
                       <p className="font-body text-body-sm text-on-surface-muted">
-                        {row.jam_kunjungan}
+                        {row.jam_buka}
                       </p>
                     </div>
                   </div>
@@ -502,10 +509,10 @@ export function AdminClient({
                   className="bg-surface-card border border-outline-variant rounded-md p-5 flex items-start justify-between gap-4"
                 >
                   <div className="flex items-start gap-4 min-w-0">
-                    {row.foto_url ? (
+                    {row.foto_utama_url ? (
                       <img
-                        src={row.foto_url}
-                        alt={row.nama}
+                        src={row.foto_utama_url}
+                        alt={row.nama_usaha}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
                       />
                     ) : null}
@@ -514,14 +521,14 @@ export function AdminClient({
                         <span className="inline-flex px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
                           {row.kategori}
                         </span>
-                        {row.is_unggulan ? (
+                        {row.unggulan ? (
                           <span className="inline-flex px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-body text-label-sm">
                             Unggulan
                           </span>
                         ) : null}
                       </div>
                       <h2 className="font-body text-title-md text-on-surface">
-                        {row.nama}
+                        {row.nama_usaha}
                       </h2>
                       <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
                         {row.katalog.length} item katalog
@@ -532,15 +539,17 @@ export function AdminClient({
                     <button
                       type="button"
                       onClick={() => openEditUmkm(row)}
-                      aria-label={`Edit ${row.nama}`}
+                      aria-label={`Edit ${row.nama_usaha}`}
                       className="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-subtle text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-150 ease-out"
                     >
                       <Pencil className="w-4 h-4" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleDelete("umkm", row.id, row.nama)}
-                      aria-label={`Hapus ${row.nama}`}
+                      onClick={() =>
+                        handleDelete("umkm", row.id, row.nama_usaha)
+                      }
+                      aria-label={`Hapus ${row.nama_usaha}`}
                       className="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container hover:bg-error hover:text-on-error transition-colors duration-150 ease-out"
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -568,7 +577,7 @@ export function AdminClient({
                     {row.foto_url ? (
                       <img
                         src={row.foto_url}
-                        alt={row.nama}
+                        alt={row.nama_tempat}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
                       />
                     ) : null}
@@ -577,14 +586,14 @@ export function AdminClient({
                         <span className="inline-flex px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-body text-label-md">
                           {row.kategori}
                         </span>
-                        {row.is_unggulan ? (
+                        {row.unggulan ? (
                           <span className="inline-flex px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-body text-label-sm">
                             Unggulan
                           </span>
                         ) : null}
                       </div>
                       <h2 className="font-body text-title-md text-on-surface">
-                        {row.nama}
+                        {row.nama_tempat}
                       </h2>
                       <p className="font-body text-body-sm text-on-surface-muted">
                         {row.alamat}
@@ -595,7 +604,7 @@ export function AdminClient({
                     <button
                       type="button"
                       onClick={() => openEditLokasi(row)}
-                      aria-label={`Edit ${row.nama}`}
+                      aria-label={`Edit ${row.nama_tempat}`}
                       className="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-subtle text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-150 ease-out"
                     >
                       <Pencil className="w-4 h-4" aria-hidden="true" />
@@ -603,9 +612,9 @@ export function AdminClient({
                     <button
                       type="button"
                       onClick={() =>
-                        handleDelete("lokasi_penting", row.id, row.nama)
+                        handleDelete("lokasi_penting", row.id, row.nama_tempat)
                       }
-                      aria-label={`Hapus ${row.nama}`}
+                      aria-label={`Hapus ${row.nama_tempat}`}
                       className="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container hover:bg-error hover:text-on-error transition-colors duration-150 ease-out"
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -630,9 +639,9 @@ export function AdminClient({
                   className="bg-surface-card border border-outline-variant rounded-md p-5 flex items-start justify-between gap-4"
                 >
                   <div className="flex items-start gap-4 min-w-0">
-                    {row.foto_url ? (
+                    {row.thumbnail_url ? (
                       <img
-                        src={row.foto_url}
+                        src={row.thumbnail_url}
                         alt={row.judul}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
                       />
@@ -644,8 +653,8 @@ export function AdminClient({
                       <h2 className="font-body text-title-md text-on-surface">
                         {row.judul}
                       </h2>
-                      <p className="font-body text-body-sm text-on-surface-muted tabular-nums">
-                        {row.tanggal}
+                      <p className="font-body text-body-sm text-on-surface-muted">
+                        /{row.slug}
                       </p>
                     </div>
                   </div>
@@ -745,15 +754,15 @@ export function AdminClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="w-jam" className="font-body text-label-lg">
-                    Jam Kunjungan
+                    Jam Buka
                   </label>
                   <input
                     id="w-jam"
-                    value={wisataForm.jam_kunjungan}
+                    value={wisataForm.jam_buka}
                     onChange={(e) =>
                       setWisataForm({
                         ...wisataForm,
-                        jam_kunjungan: e.target.value,
+                        jam_buka: e.target.value,
                       })
                     }
                     className={INPUT_CLASS}
@@ -775,21 +784,6 @@ export function AdminClient({
                     className={INPUT_CLASS}
                   />
                 </div>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="w-ringkas" className="font-body text-label-lg">
-                  Ringkasan Singkat
-                </label>
-                <textarea
-                  id="w-ringkas"
-                  rows={2}
-                  required
-                  value={wisataForm.ringkasan}
-                  onChange={(e) =>
-                    setWisataForm({ ...wisataForm, ringkasan: e.target.value })
-                  }
-                  className={TEXTAREA_CLASS}
-                />
               </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="w-desk" className="font-body text-label-lg">
@@ -837,18 +831,33 @@ export function AdminClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="u-nama" className="font-body text-label-lg">
-                    Nama UMKM
+                    Nama Usaha
                   </label>
                   <input
                     id="u-nama"
                     required
-                    value={umkmForm.nama}
+                    value={umkmForm.nama_usaha}
                     onChange={(e) =>
-                      setUmkmForm({ ...umkmForm, nama: e.target.value })
+                      setUmkmForm({ ...umkmForm, nama_usaha: e.target.value })
                     }
                     className={INPUT_CLASS}
                   />
                 </div>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="u-pemilik" className="font-body text-label-lg">
+                    Pemilik / Pengelola
+                  </label>
+                  <input
+                    id="u-pemilik"
+                    value={umkmForm.pemilik}
+                    onChange={(e) =>
+                      setUmkmForm({ ...umkmForm, pemilik: e.target.value })
+                    }
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="u-kat" className="font-body text-label-lg">
                     Kategori
@@ -863,48 +872,33 @@ export function AdminClient({
                     className={INPUT_CLASS}
                   />
                 </div>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="u-wa" className="font-body text-label-lg">
-                  Tautan WhatsApp
-                </label>
-                <input
-                  id="u-wa"
-                  type="url"
-                  value={umkmForm.whatsapp_url}
-                  onChange={(e) =>
-                    setUmkmForm({ ...umkmForm, whatsapp_url: e.target.value })
-                  }
-                  placeholder="https://wa.me/62812..."
-                  className={INPUT_CLASS}
-                />
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="u-wa" className="font-body text-label-lg">
+                    Nomor WhatsApp (628...)
+                  </label>
+                  <input
+                    id="u-wa"
+                    type="text"
+                    value={umkmForm.no_wa}
+                    onChange={(e) =>
+                      setUmkmForm({ ...umkmForm, no_wa: e.target.value })
+                    }
+                    placeholder="6281234567890"
+                    className={INPUT_CLASS}
+                  />
+                </div>
               </div>
               <label className="inline-flex items-center gap-2.5 font-body text-body-md text-on-surface cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={umkmForm.is_unggulan}
+                  checked={umkmForm.unggulan}
                   onChange={(e) =>
-                    setUmkmForm({ ...umkmForm, is_unggulan: e.target.checked })
+                    setUmkmForm({ ...umkmForm, unggulan: e.target.checked })
                   }
                   className="w-4 h-4 accent-primary"
                 />
                 <span>Tampilkan sebagai UMKM Sorotan Utama</span>
               </label>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="u-ringkas" className="font-body text-label-lg">
-                  Ringkasan
-                </label>
-                <textarea
-                  id="u-ringkas"
-                  rows={2}
-                  required
-                  value={umkmForm.ringkasan}
-                  onChange={(e) =>
-                    setUmkmForm({ ...umkmForm, ringkasan: e.target.value })
-                  }
-                  className={TEXTAREA_CLASS}
-                />
-              </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="u-desk" className="font-body text-label-lg">
                   Deskripsi Lengkap
@@ -924,9 +918,9 @@ export function AdminClient({
                 id="u-foto"
                 label="Foto Utama UMKM"
                 folder="umkm"
-                value={umkmForm.foto_url}
+                value={umkmForm.foto_utama_url}
                 onChange={(url) =>
-                  setUmkmForm({ ...umkmForm, foto_url: url })
+                  setUmkmForm({ ...umkmForm, foto_utama_url: url })
                 }
               />
 
@@ -966,7 +960,10 @@ export function AdminClient({
                             onClick={() => removeKatalogRow(idx)}
                             className="inline-flex items-center gap-1 text-error font-body text-label-md hover:underline"
                           >
-                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            <Trash2
+                              className="w-3.5 h-3.5"
+                              aria-hidden="true"
+                            />
                             <span>Hapus Baris</span>
                           </button>
                         </div>
@@ -1014,14 +1011,17 @@ export function AdminClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="l-nama" className="font-body text-label-lg">
-                    Nama Lokasi
+                    Nama Tempat
                   </label>
                   <input
                     id="l-nama"
                     required
-                    value={lokasiForm.nama}
+                    value={lokasiForm.nama_tempat}
                     onChange={(e) =>
-                      setLokasiForm({ ...lokasiForm, nama: e.target.value })
+                      setLokasiForm({
+                        ...lokasiForm,
+                        nama_tempat: e.target.value,
+                      })
                     }
                     className={INPUT_CLASS}
                   />
@@ -1035,7 +1035,10 @@ export function AdminClient({
                     required
                     value={lokasiForm.kategori}
                     onChange={(e) =>
-                      setLokasiForm({ ...lokasiForm, kategori: e.target.value })
+                      setLokasiForm({
+                        ...lokasiForm,
+                        kategori: e.target.value,
+                      })
                     }
                     className={INPUT_CLASS}
                   />
@@ -1058,32 +1061,17 @@ export function AdminClient({
               <label className="inline-flex items-center gap-2.5 font-body text-body-md text-on-surface cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={lokasiForm.is_unggulan}
+                  checked={lokasiForm.unggulan}
                   onChange={(e) =>
                     setLokasiForm({
                       ...lokasiForm,
-                      is_unggulan: e.target.checked,
+                      unggulan: e.target.checked,
                     })
                   }
                   className="w-4 h-4 accent-primary"
                 />
                 <span>Tampilkan sebagai Sorotan Utama (misal: Sultan Ground)</span>
               </label>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="l-ringkas" className="font-body text-label-lg">
-                  Ringkasan
-                </label>
-                <textarea
-                  id="l-ringkas"
-                  rows={2}
-                  required
-                  value={lokasiForm.ringkasan}
-                  onChange={(e) =>
-                    setLokasiForm({ ...lokasiForm, ringkasan: e.target.value })
-                  }
-                  className={TEXTAREA_CLASS}
-                />
-              </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="l-desk" className="font-body text-label-lg">
                   Deskripsi Lengkap
@@ -1163,20 +1151,20 @@ export function AdminClient({
                   </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="a-tgl" className="font-body text-label-lg">
-                    Tanggal Terbit
+                  <label htmlFor="a-slug" className="font-body text-label-lg">
+                    Slug URL (otomatis jika kosong)
                   </label>
                   <input
-                    id="a-tgl"
-                    type="date"
-                    required
-                    value={artikelForm.tanggal}
+                    id="a-slug"
+                    type="text"
+                    value={artikelForm.slug}
                     onChange={(e) =>
                       setArtikelForm({
                         ...artikelForm,
-                        tanggal: e.target.value,
+                        slug: e.target.value,
                       })
                     }
+                    placeholder="kerja-bakti-beringin-besar"
                     className={INPUT_CLASS}
                   />
                 </div>
@@ -1201,26 +1189,26 @@ export function AdminClient({
               </div>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="a-isi" className="font-body text-label-lg">
-                  Isi Artikel (pisahkan paragraf dengan baris kosong)
+                  Konten Artikel (pisahkan paragraf dengan baris kosong)
                 </label>
                 <textarea
                   id="a-isi"
                   rows={6}
                   required
-                  value={artikelForm.isi}
+                  value={artikelForm.konten}
                   onChange={(e) =>
-                    setArtikelForm({ ...artikelForm, isi: e.target.value })
+                    setArtikelForm({ ...artikelForm, konten: e.target.value })
                   }
                   className={TEXTAREA_CLASS}
                 />
               </div>
               <MediaUploadField
                 id="a-foto"
-                label="Foto Artikel"
+                label="Thumbnail Artikel"
                 folder="artikel"
-                value={artikelForm.foto_url}
+                value={artikelForm.thumbnail_url}
                 onChange={(url) =>
-                  setArtikelForm({ ...artikelForm, foto_url: url })
+                  setArtikelForm({ ...artikelForm, thumbnail_url: url })
                 }
               />
             </>

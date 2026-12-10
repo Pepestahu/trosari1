@@ -37,7 +37,7 @@ export default async function BerandaPage() {
 
   const wisataCount = wisataRes.data.length;
   const unggulanUmkm =
-    umkmRes.data.find((item) => item.is_unggulan) ?? umkmRes.data[0];
+    umkmRes.data.find((item) => item.unggulan) ?? umkmRes.data[0];
   const lokasiCount = lokasiRes.data.length;
 
   const potensiItems = [
@@ -55,7 +55,7 @@ export default async function BerandaPage() {
     {
       title: "UMKM Lokal",
       meta: unggulanUmkm
-        ? `Unggulan: ${unggulanUmkm.nama}`
+        ? `Unggulan: ${unggulanUmkm.nama_usaha}`
         : "Unggulan: Cahana Craft",
       description:
         "Kerajinan anyaman bambu dan pandan khas Trosari 1, jamu tradisional, hingga kopi sangrai lokal.",
@@ -229,9 +229,9 @@ export default async function BerandaPage() {
                   key={article.id}
                   className="h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col"
                 >
-                  {article.foto_url ? (
+                  {article.thumbnail_url ? (
                     <img
-                      src={article.foto_url}
+                      src={article.thumbnail_url}
                       alt={article.judul}
                       loading="lazy"
                       decoding="async"
@@ -245,12 +245,14 @@ export default async function BerandaPage() {
                       >
                         {article.kategori}
                       </span>
-                      <time
-                        dateTime={article.tanggal}
-                        className="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap"
-                      >
-                        {formatTanggalIndonesia(article.tanggal, true)}
-                      </time>
+                      {article.created_at ? (
+                        <time
+                          dateTime={article.created_at}
+                          className="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap"
+                        >
+                          {formatTanggalIndonesia(article.created_at, true)}
+                        </time>
+                      ) : null}
                     </div>
                     <h3 className="font-body text-title-lg text-on-surface">
                       {article.judul}

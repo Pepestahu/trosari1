@@ -21,12 +21,19 @@ function getBadgeClass(kategori: string): string {
   return "bg-tertiary-container text-on-tertiary-container";
 }
 
-export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) {
+function cleanLabel(text: string): string {
+  return text.replace(/\s*•\s*/g, ": ");
+}
+
+export function LokasiPentingClient({
+  items,
+  error,
+}: LokasiPentingClientProps) {
   const [selected, setSelected] = useState<LokasiPentingRow | null>(null);
 
   const featured =
-    items.find((item) => item.is_unggulan) ??
-    items.find((item) => item.nama.toLowerCase().includes("beringin")) ??
+    items.find((item) => item.unggulan) ??
+    items.find((item) => item.nama_tempat.toLowerCase().includes("beringin")) ??
     items[0] ??
     null;
 
@@ -56,7 +63,7 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
       ) : (
         <>
           {featured ? (
-            <section aria-label={`Sorotan Utama ${featured.nama}`}>
+            <section aria-label={`Sorotan Utama ${featured.nama_tempat}`}>
               <button
                 type="button"
                 onClick={() => setSelected(featured)}
@@ -66,7 +73,7 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
                   <div className="lg:col-span-6 min-w-0">
                     <img
                       src={featured.foto_url}
-                      alt={featured.nama}
+                      alt={featured.nama_tempat}
                       fetchPriority="high"
                       decoding="async"
                       className="w-full h-64 lg:h-full object-cover"
@@ -79,15 +86,18 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
                   <div className="flex flex-col gap-3">
                     <div>
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-body text-label-md whitespace-nowrap">
-                        <Trees className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>Sorotan Utama: {featured.kategori}</span>
+                        <Trees
+                          className="w-4 h-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{cleanLabel(featured.kategori)}</span>
                       </span>
                     </div>
                     <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
-                      {featured.nama}
+                      {featured.nama_tempat}
                     </h2>
                     <p className="font-body text-body-lg text-on-surface-subtle text-pretty">
-                      {featured.ringkasan}
+                      {featured.deskripsi}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-variant">
@@ -126,7 +136,7 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
                     {item.foto_url ? (
                       <img
                         src={item.foto_url}
-                        alt={item.nama}
+                        alt={item.nama_tempat}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-52 object-cover"
@@ -136,13 +146,13 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
                       <span
                         className={`inline-flex self-start items-center px-2.5 py-0.5 rounded-full font-body text-label-md whitespace-nowrap ${getBadgeClass(item.kategori)}`}
                       >
-                        {item.kategori}
+                        {cleanLabel(item.kategori)}
                       </span>
                       <h3 className="font-body text-title-lg text-on-surface">
-                        {item.nama}
+                        {item.nama_tempat}
                       </h3>
-                      <p className="font-body text-body-md text-on-surface-subtle">
-                        {item.ringkasan}
+                      <p className="font-body text-body-md text-on-surface-subtle line-clamp-3">
+                        {item.deskripsi}
                       </p>
                     </div>
                     <div className="w-full px-6 py-4 border-t border-outline-variant flex items-center justify-between text-primary">
@@ -163,8 +173,8 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
         open={selected !== null}
         onClose={() => setSelected(null)}
         titleId="lokasi-modal-title"
-        title={selected?.nama ?? ""}
-        badge={selected?.kategori}
+        title={selected?.nama_tempat ?? ""}
+        badge={selected ? cleanLabel(selected.kategori) : undefined}
         badgeClassName={selected ? getBadgeClass(selected.kategori) : undefined}
         closeLabel="Tutup preview lokasi"
         footer={
@@ -195,7 +205,7 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
             {selected.foto_url ? (
               <img
                 src={selected.foto_url}
-                alt={selected.nama}
+                alt={selected.nama_tempat}
                 className="w-full h-64 object-cover rounded-md border border-outline-variant"
               />
             ) : null}
@@ -203,7 +213,10 @@ export function LokasiPentingClient({ items, error }: LokasiPentingClientProps) 
               {selected.deskripsi}
             </p>
             <div className="flex items-start gap-3 p-4 rounded-md bg-surface border border-outline-variant">
-              <Signpost className="w-5 h-5 text-tertiary mt-0.5 shrink-0" aria-hidden="true" />
+              <Signpost
+                className="w-5 h-5 text-tertiary mt-0.5 shrink-0"
+                aria-hidden="true"
+              />
               <div>
                 <p className="font-body text-label-md text-on-surface-muted">
                   Patokan &amp; Akses

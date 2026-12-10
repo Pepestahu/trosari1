@@ -1,12 +1,10 @@
--- Skema & Kebijakan RLS Padukuhan Trosari 1 untuk Supabase
--- Jalankan di Supabase SQL Editor apabila tabel atau izin akses anon/authenticated belum diatur.
+-- Skema & Kebijakan RLS Padukuhan Trosari 1 untuk Supabase (selaras dengan tabel live)
 
 create table if not exists public.wisata (
   id uuid primary key default gen_random_uuid(),
   nama text not null,
   kategori text not null default 'Wisata Alam',
-  jam_kunjungan text not null default '06.00 – 18.00 WIB',
-  ringkasan text not null default '',
+  jam_buka text not null default '06.00 – 18.00 WIB',
   deskripsi text not null default '',
   fasilitas text not null default '',
   foto_url text not null default '',
@@ -16,42 +14,40 @@ create table if not exists public.wisata (
 
 create table if not exists public.umkm (
   id uuid primary key default gen_random_uuid(),
-  nama text not null,
+  nama_usaha text not null,
+  pemilik text not null default '',
   kategori text not null default 'UMKM Lokal',
-  ringkasan text not null default '',
   deskripsi text not null default '',
-  foto_url text not null default '',
-  whatsapp_url text not null default '',
-  is_unggulan boolean not null default false,
+  no_wa text not null default '',
+  foto_utama_url text not null default '',
+  unggulan boolean not null default false,
   katalog jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
 );
 
 create table if not exists public.lokasi_penting (
   id uuid primary key default gen_random_uuid(),
-  nama text not null,
+  nama_tempat text not null,
   kategori text not null default 'Fasilitas Umum',
-  ringkasan text not null default '',
-  deskripsi text not null default '',
   alamat text not null default '',
-  foto_url text not null default '',
+  deskripsi text not null default '',
   maps_url text not null default '',
-  is_unggulan boolean not null default false,
+  foto_url text not null default '',
+  unggulan boolean not null default false,
   created_at timestamptz not null default now()
 );
 
 create table if not exists public.artikel (
   id uuid primary key default gen_random_uuid(),
   judul text not null,
+  slug text not null unique,
   kategori text not null default 'Kegiatan Warga',
-  tanggal date not null default current_date,
   ringkasan text not null default '',
-  isi text not null default '',
-  foto_url text not null default '',
+  konten text not null default '',
+  thumbnail_url text not null default '',
   created_at timestamptz not null default now()
 );
 
--- Hak akses dasar untuk peran anon (baca publik) & authenticated (kelola admin)
 grant usage on schema public to anon, authenticated;
 grant select on public.wisata, public.umkm, public.lokasi_penting, public.artikel to anon;
 grant all on public.wisata, public.umkm, public.lokasi_penting, public.artikel to authenticated;
@@ -61,7 +57,6 @@ alter table public.umkm enable row level security;
 alter table public.lokasi_penting enable row level security;
 alter table public.artikel enable row level security;
 
--- Kebijakan SELECT publik
 drop policy if exists "Public read wisata" on public.wisata;
 create policy "Public read wisata" on public.wisata for select to anon, authenticated using (true);
 
@@ -74,7 +69,6 @@ create policy "Public read lokasi_penting" on public.lokasi_penting for select t
 drop policy if exists "Public read artikel" on public.artikel;
 create policy "Public read artikel" on public.artikel for select to anon, authenticated using (true);
 
--- Kebijakan tulis khusus pengguna terautentikasi (/admin)
 drop policy if exists "Authenticated manage wisata" on public.wisata;
 create policy "Authenticated manage wisata" on public.wisata for all to authenticated using (true) with check (true);
 
@@ -87,7 +81,6 @@ create policy "Authenticated manage lokasi_penting" on public.lokasi_penting for
 drop policy if exists "Authenticated manage artikel" on public.artikel;
 create policy "Authenticated manage artikel" on public.artikel for all to authenticated using (true) with check (true);
 
--- Storage bucket trosari-media
 insert into storage.buckets (id, name, public)
 values ('trosari-media', 'trosari-media', true)
 on conflict (id) do nothing;
