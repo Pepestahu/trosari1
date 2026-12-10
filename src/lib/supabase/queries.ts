@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type {
   ArtikelRow,
   LokasiPentingRow,
@@ -25,79 +26,122 @@ function normalizeKatalog(raw: unknown): UmkmKatalogItem[] {
 }
 
 export async function getWisataList(): Promise<QueryResult<WisataRow>> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("wisata")
-    .select("*")
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    return { data: [], error: error.message };
+  if (!isSupabaseConfigured()) {
+    return { data: [], error: "Konfigurasi Supabase belum tersedia." };
   }
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("wisata")
+      .select("*")
+      .order("created_at", { ascending: true });
 
-  return { data: (data ?? []) as WisataRow[], error: null };
+    if (error) {
+      return { data: [], error: error.message };
+    }
+
+    return { data: (data ?? []) as WisataRow[], error: null };
+  } catch (err) {
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Gagal memuat data wisata.",
+    };
+  }
 }
 
 export async function getUmkmList(): Promise<QueryResult<UmkmRow>> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("umkm")
-    .select("*")
-    .order("is_unggulan", { ascending: false })
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    return { data: [], error: error.message };
+  if (!isSupabaseConfigured()) {
+    return { data: [], error: "Konfigurasi Supabase belum tersedia." };
   }
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("umkm")
+      .select("*")
+      .order("is_unggulan", { ascending: false })
+      .order("created_at", { ascending: true });
 
-  const normalized: UmkmRow[] = (data ?? []).map((row) => ({
-    ...(row as UmkmRow),
-    is_unggulan: Boolean(row.is_unggulan),
-    katalog: normalizeKatalog(row.katalog),
-  }));
+    if (error) {
+      return { data: [], error: error.message };
+    }
 
-  return { data: normalized, error: null };
+    const normalized: UmkmRow[] = (data ?? []).map((row) => ({
+      ...(row as UmkmRow),
+      is_unggulan: Boolean(row.is_unggulan),
+      katalog: normalizeKatalog(row.katalog),
+    }));
+
+    return { data: normalized, error: null };
+  } catch (err) {
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Gagal memuat data UMKM.",
+    };
+  }
 }
 
 export async function getLokasiPentingList(): Promise<QueryResult<LokasiPentingRow>> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("lokasi_penting")
-    .select("*")
-    .order("is_unggulan", { ascending: false })
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    return { data: [], error: error.message };
+  if (!isSupabaseConfigured()) {
+    return { data: [], error: "Konfigurasi Supabase belum tersedia." };
   }
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("lokasi_penting")
+      .select("*")
+      .order("is_unggulan", { ascending: false })
+      .order("created_at", { ascending: true });
 
-  const normalized: LokasiPentingRow[] = (data ?? []).map((row) => ({
-    ...(row as LokasiPentingRow),
-    is_unggulan: Boolean(row.is_unggulan),
-  }));
+    if (error) {
+      return { data: [], error: error.message };
+    }
 
-  return { data: normalized, error: null };
+    const normalized: LokasiPentingRow[] = (data ?? []).map((row) => ({
+      ...(row as LokasiPentingRow),
+      is_unggulan: Boolean(row.is_unggulan),
+    }));
+
+    return { data: normalized, error: null };
+  } catch (err) {
+    return {
+      data: [],
+      error:
+        err instanceof Error
+          ? err.message
+          : "Gagal memuat data lokasi penting.",
+    };
+  }
 }
 
 export async function getArtikelList(limit?: number): Promise<QueryResult<ArtikelRow>> {
-  const supabase = await createClient();
-  let query = supabase
-    .from("artikel")
-    .select("*")
-    .order("tanggal", { ascending: false })
-    .order("created_at", { ascending: false });
-
-  if (typeof limit === "number") {
-    query = query.limit(limit);
+  if (!isSupabaseConfigured()) {
+    return { data: [], error: "Konfigurasi Supabase belum tersedia." };
   }
+  try {
+    const supabase = await createClient();
+    let query = supabase
+      .from("artikel")
+      .select("*")
+      .order("tanggal", { ascending: false })
+      .order("created_at", { ascending: false });
 
-  const { data, error } = await query;
+    if (typeof limit === "number") {
+      query = query.limit(limit);
+    }
 
-  if (error) {
-    return { data: [], error: error.message };
+    const { data, error } = await query;
+
+    if (error) {
+      return { data: [], error: error.message };
+    }
+
+    return { data: (data ?? []) as ArtikelRow[], error: null };
+  } catch (err) {
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Gagal memuat data artikel.",
+    };
   }
-
-  return { data: (data ?? []) as ArtikelRow[], error: null };
 }
 
 const BULAN_PENDEK = [
