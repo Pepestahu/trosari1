@@ -14,6 +14,7 @@ import {
   getUmkmList,
   getWisataList,
 } from "@/lib/supabase/queries";
+import { SmartImage } from "@/components/SmartImage";
 
 export const dynamic = "force-dynamic";
 
@@ -230,7 +231,7 @@ export default async function BerandaPage() {
                   className="h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col"
                 >
                   {article.thumbnail_url ? (
-                    <img
+                    <SmartImage
                       src={article.thumbnail_url}
                       alt={article.judul}
                       loading="lazy"

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { ModalDialog } from "@/components/ModalDialog";
+import { SmartImage } from "@/components/SmartImage";
 import type { ArtikelRow } from "@/types/database";
 
 interface ArtikelClientProps {
@@ -135,7 +136,7 @@ export function ArtikelClient({ items, error }: ArtikelClientProps) {
               className="text-left h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer transition-colors duration-150 ease-out hover:border-primary"
             >
               {article.thumbnail_url ? (
-                <img
+                <SmartImage
                   src={article.thumbnail_url}
                   alt={article.judul}
                   fetchPriority={idx === 0 ? "high" : undefined}
@@ -207,7 +208,7 @@ export function ArtikelClient({ items, error }: ArtikelClientProps) {
         {selected ? (
           <>
             {selected.thumbnail_url ? (
-              <img
+              <SmartImage
                 src={selected.thumbnail_url}
                 alt={selected.judul}
                 className="w-full h-64 sm:h-80 object-cover rounded-md border border-outline-variant"

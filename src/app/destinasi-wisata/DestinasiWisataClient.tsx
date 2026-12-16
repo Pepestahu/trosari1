@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Clock, MapPin, Maximize2, ParkingSquare } from "lucide-react";
 import { ModalDialog } from "@/components/ModalDialog";
+import { SmartImage } from "@/components/SmartImage";
 import type { WisataRow } from "@/types/database";
 
 interface DestinasiWisataClientProps {
@@ -55,7 +56,7 @@ export function DestinasiWisataClient({
               className="text-left h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer transition-colors duration-150 ease-out hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {item.foto_url ? (
-                <img
+                <SmartImage
                   src={item.foto_url}
                   alt={item.nama}
                   fetchPriority={idx === 0 ? "high" : undefined}
@@ -127,7 +128,7 @@ export function DestinasiWisataClient({
         {selected ? (
           <>
             {selected.foto_url ? (
-              <img
+              <SmartImage
                 src={selected.foto_url}
                 alt={selected.nama}
                 className="w-full h-72 object-cover rounded-md border border-outline-variant"

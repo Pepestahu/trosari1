@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Map, MapPin, Signpost, Trees } from "lucide-react";
 import { ModalDialog } from "@/components/ModalDialog";
+import { SmartImage } from "@/components/SmartImage";
 import type { LokasiPentingRow } from "@/types/database";
 
 interface LokasiPentingClientProps {
@@ -71,7 +72,7 @@ export function LokasiPentingClient({
               >
                 {featured.foto_url ? (
                   <div className="lg:col-span-6 min-w-0">
-                    <img
+                    <SmartImage
                       src={featured.foto_url}
                       alt={featured.nama_tempat}
                       fetchPriority="high"
@@ -134,7 +135,7 @@ export function LokasiPentingClient({
                     className="text-left h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer transition-colors duration-150 ease-out hover:border-primary"
                   >
                     {item.foto_url ? (
-                      <img
+                      <SmartImage
                         src={item.foto_url}
                         alt={item.nama_tempat}
                         loading="lazy"
@@ -203,7 +204,7 @@ export function LokasiPentingClient({
         {selected ? (
           <>
             {selected.foto_url ? (
-              <img
+              <SmartImage
                 src={selected.foto_url}
                 alt={selected.nama_tempat}
                 className="w-full h-64 object-cover rounded-md border border-outline-variant"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, LogIn } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -9,11 +9,22 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("reason") === "expired") {
+      setInfoMsg(
+        "Sesi pengelola telah berakhir karena website ditutup atau tidak ada aktivitas. Silakan masuk kembali."
+      );
+    }
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErrorMsg(null);
+    setInfoMsg(null);
 
     if (
       !process.env.NEXT_PUBLIC_SUPABASE_URL ||
@@ -48,6 +59,8 @@ export default function LoginPage() {
         return;
       }
 
+      document.cookie = `trosari_admin_last_active=${Date.now()}; path=/; SameSite=Lax`;
+
       const params = new URLSearchParams(window.location.search);
       const next = params.get("next");
       const target = next && next.startsWith("/") ? next : "/admin";
@@ -73,6 +86,15 @@ export default function LoginPage() {
             Masuk dengan akun pengelola Padukuhan Trosari 1 untuk mengelola data wisata, UMKM, lokasi penting, dan artikel.
           </p>
         </div>
+
+        {infoMsg ? (
+          <p
+            role="status"
+            className="p-3 rounded bg-secondary-container text-on-secondary-container border border-secondary/30 font-body text-body-sm"
+          >
+            {infoMsg}
+          </p>
+        ) : null}
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">

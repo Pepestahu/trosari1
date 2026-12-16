@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Award, MessageCircle, Package } from "lucide-react";
 import { ModalDialog } from "@/components/ModalDialog";
+import { SmartImage } from "@/components/SmartImage";
 import type { UmkmRow } from "@/types/database";
 
 interface UmkmLokalClientProps {
@@ -77,7 +78,7 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
               >
                 {featured.foto_utama_url ? (
                   <div className="lg:col-span-5 min-w-0">
-                    <img
+                    <SmartImage
                       src={featured.foto_utama_url}
                       alt={featured.nama_usaha}
                       fetchPriority="high"
@@ -146,7 +147,7 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
                     className="text-left h-full bg-surface-card text-on-surface border border-outline-variant rounded-md overflow-hidden flex flex-col cursor-pointer transition-colors duration-150 ease-out hover:border-primary"
                   >
                     {item.foto_utama_url ? (
-                      <img
+                      <SmartImage
                         src={item.foto_utama_url}
                         alt={item.nama_usaha}
                         loading="lazy"
@@ -239,7 +240,7 @@ export function UmkmLokalClient({ items, error }: UmkmLokalClientProps) {
                       className="flex items-center gap-3 p-3 rounded-md bg-surface border border-outline-variant"
                     >
                       {product.foto_url ? (
-                        <img
+                        <SmartImage
                           src={product.foto_url}
                           alt={product.nama}
                           className="w-16 h-16 rounded object-cover shrink-0 border border-outline-variant"

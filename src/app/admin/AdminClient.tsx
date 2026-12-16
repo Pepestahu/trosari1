@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, Pencil, Plus, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { ModalDialog } from "@/components/ModalDialog";
 import { MediaUploadField } from "@/components/MediaUploadField";
+import { SmartImage } from "@/components/SmartImage";
 import type {
   ArtikelRow,
   LokasiPentingRow,
@@ -108,9 +109,47 @@ export function AdminClient({
   const [lokasiForm, setLokasiForm] = useState(EMPTY_LOKASI);
   const [artikelForm, setArtikelForm] = useState(EMPTY_ARTIKEL);
 
+  useEffect(() => {
+    const IDLE_LIMIT_MS = 30 * 60 * 1000;
+    let lastActivity = Date.now();
+
+    const markActive = () => {
+      lastActivity = Date.now();
+      document.cookie = `trosari_admin_last_active=${lastActivity}; path=/; SameSite=Lax`;
+    };
+
+    markActive();
+
+    const events: (keyof WindowEventMap)[] = [
+      "mousemove",
+      "keydown",
+      "click",
+      "scroll",
+      "touchstart",
+    ];
+    events.forEach((ev) => window.addEventListener(ev, markActive, { passive: true }));
+
+    const timer = window.setInterval(async () => {
+      if (Date.now() - lastActivity > IDLE_LIMIT_MS) {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+        document.cookie =
+          "trosari_admin_last_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+        window.location.assign("/login?reason=expired");
+      }
+    }, 30 * 1000);
+
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, markActive));
+      window.clearInterval(timer);
+    };
+  }, []);
+
   async function handleLogout() {
     const supabase = createClient();
     await supabase.auth.signOut();
+    document.cookie =
+      "trosari_admin_last_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
     window.location.assign("/login");
   }
 
@@ -454,7 +493,7 @@ export function AdminClient({
                 >
                   <div className="flex items-start gap-4 min-w-0">
                     {row.foto_url ? (
-                      <img
+                      <SmartImage
                         src={row.foto_url}
                         alt={row.nama}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
@@ -510,7 +549,7 @@ export function AdminClient({
                 >
                   <div className="flex items-start gap-4 min-w-0">
                     {row.foto_utama_url ? (
-                      <img
+                      <SmartImage
                         src={row.foto_utama_url}
                         alt={row.nama_usaha}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
@@ -575,7 +614,7 @@ export function AdminClient({
                 >
                   <div className="flex items-start gap-4 min-w-0">
                     {row.foto_url ? (
-                      <img
+                      <SmartImage
                         src={row.foto_url}
                         alt={row.nama_tempat}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
@@ -640,7 +679,7 @@ export function AdminClient({
                 >
                   <div className="flex items-start gap-4 min-w-0">
                     {row.thumbnail_url ? (
-                      <img
+                      <SmartImage
                         src={row.thumbnail_url}
                         alt={row.judul}
                         className="w-20 h-20 rounded object-cover shrink-0 border border-outline-variant"
