@@ -2,11 +2,23 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type {
   ArtikelRow,
+  BerandaRow,
   LokasiPentingRow,
   UmkmKatalogItem,
   UmkmRow,
   WisataRow,
 } from "@/types/database";
+
+export const DEFAULT_BERANDA: BerandaRow = {
+  id: "utama",
+  judul_hero: "Harmoni Alam Pedesaan, Karya Tangan, dan Gotong Royong Warga",
+  deskripsi_hero:
+    "Padukuhan Trosari 1 menghadirkan keteduhan bentang alam perbukitan, sentra kerajinan anyaman Cahana Craft, serta ruang berkumpul bersejarah di bawah naungan Pohon Beringin Besar.",
+  foto_hero_url:
+    "https://lh3.googleusercontent.com/aida/ALJJyrABgVEeGJOJTmCBEYRTmwestimPRCHXLtX0NvVIWCJNrYqpeRD8mloUbG3Kc8BwkDPsJqc6TRK99zjTKqrmorgiy59FFPVX4vlYaP1LSGyP1CuHBaPyWpY2sXOCHt9dM1O0DIP7JXQSS1TqBNB1F8rq_rzww6SvKsJjDWtTHCnndQDGKhTReOhA48BNKm66AqqKfRdjmx7DBmfFufVPSrrseMFNvJrLnmWQXQ4doTCcFOGO7ZeD",
+  foto_hero_alt:
+    "Pemandangan pagi hari di Padukuhan Trosari 1 dengan hamparan hijau dan rumah warga",
+};
 
 export interface QueryResult<T> {
   data: T[];
@@ -113,6 +125,49 @@ export async function getLokasiPentingList(): Promise<
         err instanceof Error
           ? err.message
           : "Gagal memuat data lokasi penting.",
+    };
+  }
+}
+
+export async function getBerandaHero(): Promise<{
+  data: BerandaRow;
+  error: string | null;
+}> {
+  if (!isSupabaseConfigured()) {
+    return { data: DEFAULT_BERANDA, error: "Konfigurasi Supabase belum tersedia." };
+  }
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("beranda")
+      .select("*")
+      .eq("id", "utama")
+      .maybeSingle();
+
+    if (error) {
+      return { data: DEFAULT_BERANDA, error: error.message };
+    }
+
+    if (!data) {
+      return { data: DEFAULT_BERANDA, error: null };
+    }
+
+    const row = data as Partial<BerandaRow>;
+    return {
+      data: {
+        id: row.id || "utama",
+        judul_hero: row.judul_hero || DEFAULT_BERANDA.judul_hero,
+        deskripsi_hero: row.deskripsi_hero || DEFAULT_BERANDA.deskripsi_hero,
+        foto_hero_url: row.foto_hero_url || DEFAULT_BERANDA.foto_hero_url,
+        foto_hero_alt: row.foto_hero_alt || DEFAULT_BERANDA.foto_hero_alt,
+        updated_at: row.updated_at,
+      },
+      error: null,
+    };
+  } catch (err) {
+    return {
+      data: DEFAULT_BERANDA,
+      error: err instanceof Error ? err.message : "Gagal memuat data beranda.",
     };
   }
 }

@@ -10,6 +10,7 @@ import {
 import {
   formatTanggalIndonesia,
   getArtikelList,
+  getBerandaHero,
   getLokasiPentingList,
   getUmkmList,
   getWisataList,
@@ -29,12 +30,16 @@ function getCategoryBadgeClass(category: string): string {
 }
 
 export default async function BerandaPage() {
-  const [artikelRes, wisataRes, umkmRes, lokasiRes] = await Promise.all([
-    getArtikelList(3),
-    getWisataList(),
-    getUmkmList(),
-    getLokasiPentingList(),
-  ]);
+  const [berandaRes, artikelRes, wisataRes, umkmRes, lokasiRes] =
+    await Promise.all([
+      getBerandaHero(),
+      getArtikelList(3),
+      getWisataList(),
+      getUmkmList(),
+      getLokasiPentingList(),
+    ]);
+
+  const beranda = berandaRes.data;
 
   const wisataCount = wisataRes.data.length;
   const unggulanUmkm =
@@ -102,11 +107,11 @@ export default async function BerandaPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col gap-5 min-w-0">
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-primary">
-              Harmoni Alam Pedesaan, Karya Tangan, dan Gotong Royong Warga
+              {beranda.judul_hero}
             </h1>
 
             <p className="font-body text-body-lg text-on-surface-subtle text-pretty max-w-prose">
-              Padukuhan Trosari 1 menghadirkan keteduhan bentang alam perbukitan, sentra kerajinan anyaman Cahana Craft, serta ruang berkumpul bersejarah di bawah naungan Pohon Beringin Besar.
+              {beranda.deskripsi_hero}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -129,9 +134,9 @@ export default async function BerandaPage() {
 
           <div className="lg:col-span-6 min-w-0">
             <figure className="bg-surface-card p-2 rounded-xl border border-outline-variant">
-              <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrABgVEeGJOJTmCBEYRTmwestimPRCHXLtX0NvVIWCJNrYqpeRD8mloUbG3Kc8BwkDPsJqc6TRK99zjTKqrmorgiy59FFPVX4vlYaP1LSGyP1CuHBaPyWpY2sXOCHt9dM1O0DIP7JXQSS1TqBNB1F8rq_rzww6SvKsJjDWtTHCnndQDGKhTReOhA48BNKm66AqqKfRdjmx7DBmfFufVPSrrseMFNvJrLnmWQXQ4doTCcFOGO7ZeD"
-                alt="Pemandangan pagi hari di Padukuhan Trosari 1 dengan hamparan hijau dan rumah warga"
+              <SmartImage
+                src={beranda.foto_hero_url}
+                alt={beranda.foto_hero_alt}
                 fetchPriority="high"
                 decoding="async"
                 className="w-full h-72 sm:h-96 object-cover rounded-lg"

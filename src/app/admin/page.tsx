@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   getArtikelList,
+  getBerandaHero,
   getLokasiPentingList,
   getUmkmList,
   getWisataList,
@@ -32,16 +33,19 @@ export default async function AdminPage() {
     redirect("/login");
   }
 
-  const [wisataRes, umkmRes, lokasiRes, artikelRes] = await Promise.all([
-    getWisataList(),
-    getUmkmList(),
-    getLokasiPentingList(),
-    getArtikelList(),
-  ]);
+  const [berandaRes, wisataRes, umkmRes, lokasiRes, artikelRes] =
+    await Promise.all([
+      getBerandaHero(),
+      getWisataList(),
+      getUmkmList(),
+      getLokasiPentingList(),
+      getArtikelList(),
+    ]);
 
   return (
     <AdminClient
       userEmail={user.email ?? "Admin"}
+      initialBeranda={berandaRes.data}
       initialWisata={wisataRes.data}
       initialUmkm={umkmRes.data}
       initialLokasi={lokasiRes.data}

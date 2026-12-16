@@ -9,16 +9,18 @@ import { MediaUploadField } from "@/components/MediaUploadField";
 import { SmartImage } from "@/components/SmartImage";
 import type {
   ArtikelRow,
+  BerandaRow,
   LokasiPentingRow,
   UmkmKatalogItem,
   UmkmRow,
   WisataRow,
 } from "@/types/database";
 
-type TabKey = "wisata" | "umkm" | "lokasi_penting" | "artikel";
+type TabKey = "beranda" | "wisata" | "umkm" | "lokasi_penting" | "artikel";
 
 interface AdminClientProps {
   userEmail: string;
+  initialBeranda: BerandaRow;
   initialWisata: WisataRow[];
   initialUmkm: UmkmRow[];
   initialLokasi: LokasiPentingRow[];
@@ -82,14 +84,16 @@ function toSlug(text: string): string {
 
 export function AdminClient({
   userEmail,
+  initialBeranda,
   initialWisata,
   initialUmkm,
   initialLokasi,
   initialArtikel,
 }: AdminClientProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<TabKey>("wisata");
+  const [activeTab, setActiveTab] = useState<TabKey>("beranda");
 
+  const [berandaForm, setBerandaForm] = useState<BerandaRow>(initialBeranda);
   const [wisataList, setWisataList] = useState<WisataRow[]>(initialWisata);
   const [umkmList, setUmkmList] = useState<UmkmRow[]>(initialUmkm);
   const [lokasiList, setLokasiList] =
@@ -221,6 +225,43 @@ export function AdminClient({
       thumbnail_url: row.thumbnail_url,
     });
     setModalOpen(true);
+  }
+
+  async function handleSaveBeranda(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSaving(true);
+    setFeedback(null);
+
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("beranda")
+      .upsert(
+        {
+          id: "utama",
+          judul_hero: berandaForm.judul_hero,
+          deskripsi_hero: berandaForm.deskripsi_hero,
+          foto_hero_url: berandaForm.foto_hero_url,
+          foto_hero_alt: berandaForm.foto_hero_alt,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "id" }
+      )
+      .select()
+      .single();
+
+    if (error) {
+      setFeedback({ type: "error", message: error.message });
+      setSaving(false);
+      return;
+    }
+
+    setBerandaForm(data as BerandaRow);
+    setSaving(false);
+    setFeedback({
+      type: "success",
+      message: "Tampilan Beranda (Hero) berhasil disimpan.",
+    });
+    router.refresh();
   }
 
   async function handleSave(e: FormEvent<HTMLFormElement>) {
@@ -383,7 +424,8 @@ export function AdminClient({
     }));
   }
 
-  const tabs: readonly { key: TabKey; label: string; count: number }[] = [
+  const tabs: readonly { key: TabKey; label: string; count?: number }[] = [
+    { key: "beranda", label: "Beranda (Hero)" },
     { key: "wisata", label: "Destinasi Wisata", count: wisataList.length },
     { key: "umkm", label: "UMKM Lokal", count: umkmList.length },
     {
@@ -394,7 +436,7 @@ export function AdminClient({
     { key: "artikel", label: "Artikel", count: artikelList.length },
   ];
 
-  const modalTitleMap: Record<TabKey, string> = {
+  const modalTitleMap: Record<Exclude<TabKey, "beranda">, string> = {
     wisata: editingId ? "Edit Destinasi Wisata" : "Tambah Destinasi Wisata",
     umkm: editingId ? "Edit UMKM Lokal" : "Tambah UMKM Lokal",
     lokasi_penting: editingId ? "Edit Lokasi Penting" : "Tambah Lokasi Penting",
@@ -448,20 +490,24 @@ export function AdminClient({
                     : "px-4 py-2.5 min-h-[44px] rounded-full bg-surface-card text-on-surface-subtle border border-outline-variant hover:bg-surface-subtle transition-colors duration-150 ease-out font-body text-label-lg whitespace-nowrap tabular-nums"
                 }
               >
-                {tab.label} ({tab.count})
+                {typeof tab.count === "number"
+                  ? `${tab.label} (${tab.count})`
+                  : tab.label}
               </button>
             );
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 min-h-[44px] bg-tertiary text-on-tertiary hover:bg-on-tertiary-container transition-colors duration-150 ease-out font-body text-label-lg whitespace-nowrap self-start md:self-auto"
-        >
-          <Plus className="w-4 h-4" aria-hidden="true" />
-          <span>Tambah Data</span>
-        </button>
+        {activeTab !== "beranda" ? (
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 min-h-[44px] bg-tertiary text-on-tertiary hover:bg-on-tertiary-container transition-colors duration-150 ease-out font-body text-label-lg whitespace-nowrap self-start md:self-auto"
+          >
+            <Plus className="w-4 h-4" aria-hidden="true" />
+            <span>Tambah Data</span>
+          </button>
+        ) : null}
       </div>
 
       {feedback ? (
@@ -479,6 +525,95 @@ export function AdminClient({
 
       {/* Daftar Item per Tab */}
       <section aria-label="Daftar data terkelola" className="flex flex-col gap-4">
+        {activeTab === "beranda" ? (
+          <form
+            onSubmit={handleSaveBeranda}
+            className="bg-surface-card border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-5 max-w-3xl"
+          >
+            <div className="flex flex-col gap-1">
+              <h2 className="font-headline text-headline-md text-primary">
+                Pengaturan Hero Halaman Beranda
+              </h2>
+              <p className="font-body text-body-md text-on-surface-muted">
+                Atur judul utama, deskripsi singkat, dan foto pemandangan Padukuhan Trosari 1 yang tampil di bagian paling atas Beranda.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="b-judul" className="font-body text-label-lg">
+                Judul Utama Hero
+              </label>
+              <input
+                id="b-judul"
+                required
+                value={berandaForm.judul_hero}
+                onChange={(e) =>
+                  setBerandaForm({ ...berandaForm, judul_hero: e.target.value })
+                }
+                className={INPUT_CLASS}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="b-desk" className="font-body text-label-lg">
+                Deskripsi Hero
+              </label>
+              <textarea
+                id="b-desk"
+                rows={3}
+                required
+                value={berandaForm.deskripsi_hero}
+                onChange={(e) =>
+                  setBerandaForm({
+                    ...berandaForm,
+                    deskripsi_hero: e.target.value,
+                  })
+                }
+                className={TEXTAREA_CLASS}
+              />
+            </div>
+
+            <MediaUploadField
+              id="b-foto"
+              label="Foto Utama Beranda (otomatis dikonversi ke WebP)"
+              folder="beranda"
+              value={berandaForm.foto_hero_url}
+              onChange={(url) =>
+                setBerandaForm({ ...berandaForm, foto_hero_url: url })
+              }
+            />
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="b-alt" className="font-body text-label-lg">
+                Keterangan / Detail Gambar (Alt Text)
+              </label>
+              <input
+                id="b-alt"
+                required
+                value={berandaForm.foto_hero_alt}
+                onChange={(e) =>
+                  setBerandaForm({
+                    ...berandaForm,
+                    foto_hero_alt: e.target.value,
+                  })
+                }
+                placeholder="Pemandangan pagi hari di Padukuhan Trosari 1 dengan hamparan hijau dan rumah warga"
+                className={INPUT_CLASS}
+              />
+            </div>
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center justify-center rounded px-6 py-2.5 min-h-[44px] bg-primary text-on-primary hover:bg-on-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 ease-out font-body text-label-lg"
+              >
+                {saving ? "Menyimpan..." : "Simpan Pengaturan Beranda"}
+              </button>
+            </div>
+          </form>
+        ) : null}
+
         {activeTab === "wisata" ? (
           wisataList.length === 0 ? (
             <p className="bg-surface-card border border-outline-variant rounded-md p-8 text-center font-body text-body-md text-on-surface-muted">
@@ -729,7 +864,7 @@ export function AdminClient({
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         titleId="admin-form-title"
-        title={modalTitleMap[activeTab]}
+        title={activeTab !== "beranda" ? modalTitleMap[activeTab] : ""}
         maxWidthClass="max-w-3xl"
         closeLabel="Tutup formulir"
         footer={

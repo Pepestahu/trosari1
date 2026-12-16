@@ -48,14 +48,30 @@ create table if not exists public.artikel (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.beranda (
+  id text primary key default 'utama',
+  judul_hero text not null default 'Harmoni Alam Pedesaan, Karya Tangan, dan Gotong Royong Warga',
+  deskripsi_hero text not null default 'Padukuhan Trosari 1 menghadirkan keteduhan bentang alam perbukitan, sentra kerajinan anyaman Cahana Craft, serta ruang berkumpul bersejarah di bawah naungan Pohon Beringin Besar.',
+  foto_hero_url text not null default '',
+  foto_hero_alt text not null default 'Pemandangan pagi hari di Padukuhan Trosari 1 dengan hamparan hijau dan rumah warga',
+  updated_at timestamptz not null default now()
+);
+
 grant usage on schema public to anon, authenticated;
-grant select on public.wisata, public.umkm, public.lokasi_penting, public.artikel to anon;
-grant all on public.wisata, public.umkm, public.lokasi_penting, public.artikel to authenticated;
+grant select on public.wisata, public.umkm, public.lokasi_penting, public.artikel, public.beranda to anon;
+grant all on public.wisata, public.umkm, public.lokasi_penting, public.artikel, public.beranda to authenticated;
 
 alter table public.wisata enable row level security;
 alter table public.umkm enable row level security;
 alter table public.lokasi_penting enable row level security;
 alter table public.artikel enable row level security;
+alter table public.beranda enable row level security;
+
+drop policy if exists "Public read beranda" on public.beranda;
+create policy "Public read beranda" on public.beranda for select to anon, authenticated using (true);
+
+drop policy if exists "Authenticated manage beranda" on public.beranda;
+create policy "Authenticated manage beranda" on public.beranda for all to authenticated using (true) with check (true);
 
 drop policy if exists "Public read wisata" on public.wisata;
 create policy "Public read wisata" on public.wisata for select to anon, authenticated using (true);

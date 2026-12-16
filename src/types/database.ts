@@ -51,3 +51,12 @@ export interface ArtikelRow {
   thumbnail_url: string;
   created_at?: string;
 }
+
+export interface BerandaRow {
+  id: string;
+  judul_hero: string;
+  deskripsi_hero: string;
+  foto_hero_url: string;
+  foto_hero_alt: string;
+  updated_at?: string;
+}
